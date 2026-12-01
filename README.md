@@ -1,10 +1,26 @@
 # Lattice App Works 0.1.6
 
-Lattice is a platform-agnostic, multi-project AI software agency built around an active frontier rather than a task backlog. It stores durable project state, truth, evidence, commitments, and exceptions; it derives the next few executable actions only when an agent asks for them.
+Lattice is a **reference implementation and research project** for persistent, governed software agency. It demonstrates canonical organizational state, truth-ledger/frontier separation, bounded portfolio scheduling, explicit authority, independent verification, evidence-gated advancement, and replaceable execution hosts.
+
+Active product development concluded in December 2026. The surrounding agent ecosystem is now addressing much of the runtime, orchestration, identity, policy, and durable-execution problem with substantially greater resources. This repository is preserved as executable evidence for the architectural ideas Lattice explored, a conformance testbed, and a source of proposals that can improve the systems that actually get deployed.
 
 The repository is a sanitized seed. It contains no real person's data or project history.
 
-## Public-beta bootstrap
+## Project status: reference implementation
+
+Lattice is no longer pursuing a product roadmap, hosted-service race, or feature-parity competition with agent platforms. Maintenance is limited to keeping the reference implementation reproducible, understandable, and safe enough to exercise its architectural claims.
+
+Future work belongs primarily in three places:
+
+- **conformance and benchmarks** — precise tests for persistent agency, correction, authority, evidence, and portfolio reconciliation;
+- **standards and ecosystem influence** — proposals, issues, reference cases, and interoperability work where external projects can absorb useful Lattice semantics;
+- **architectural research** — documenting what canonical organizational state contributes beyond memory, what advancement gates contribute beyond action authorization, and how changed evidence should propagate through commitments and priorities.
+
+Runtime enforcement, model hosting, sandboxes, identity, tracing, and durable execution should normally be adopted from external infrastructure rather than rebuilt here.
+
+See `docs/PERSISTENT-AGENCY-CONFORMANCE.md` for the reference test agenda.
+
+## Reference implementation bootstrap
 
 Use Python 3.10 or newer. The supported first-run path is deliberately linear:
 
@@ -147,11 +163,11 @@ CI executes all ten roadmap scenario classes, including a live multi-connection 
 
 See [`docs/EVALUATION.md`](docs/EVALUATION.md).
 
-## Roadmap
+## Development status and influence agenda
 
-The public roadmap treats agent runtimes as replaceable execution hosts and focuses Lattice on the durable control plane above them: project truth, authority, frontier derivation, verification, recovery, and human exception handling.
+The former product roadmap is closed. Completed releases remain documented as historical evidence; future work is limited to maintaining the reference implementation, improving conformance tests, and contributing useful architectural semantics to external standards and platforms.
 
-See [`docs/ROADMAP.md`](docs/ROADMAP.md).
+See [`docs/ROADMAP.md`](docs/ROADMAP.md) and [`docs/PERSISTENT-AGENCY-CONFORMANCE.md`](docs/PERSISTENT-AGENCY-CONFORMANCE.md).
 
 ## Select expertise and platforms
 
