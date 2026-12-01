@@ -1,5 +1,7 @@
 # Lattice 0.1 public beta
 
+> **Historical release contract.** Lattice 0.1.6 is preserved as a reference implementation; active product development concluded in December 2026. The bootstrap and interface guarantees below document the final public-beta product line and remain useful for reproducing the architecture. They do not imply an actively developed beta service or a future product release.
+
 Lattice 0.1 is designed to be initialized from the sanitized repository without depending on an existing conversation, hidden host state, or a pre-existing local database.
 
 ## Supported local bootstrap environments
@@ -58,7 +60,7 @@ python scripts/migrate.py backup --output lattice-backup.json
 
 Local rollback is guarded. Restore refuses to run while active leases exist. When `LATTICE_DATABASE_URL` selects Postgres, file-level rollback is refused because the shared database is authoritative; use an operational database backup/restore procedure instead.
 
-## Public-beta claim boundary
+## Historical public-beta claim boundary
 
 Lattice 0.1 may be described as a local-first, host-agnostic control plane for durable project state, frontier-derived work, bounded authority, independent verification, recovery, and exception-based human supervision.
 
