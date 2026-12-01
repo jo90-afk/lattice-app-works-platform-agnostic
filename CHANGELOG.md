@@ -1,5 +1,12 @@
 # Changelog
 
+## Reference implementation transition — 2026-12-01
+
+- Ended active product development and closed the forward product roadmap.
+- Repositioned Lattice as a reference implementation, research artifact, and conformance testbed for persistent agency.
+- Added a vendor-neutral persistent-agency conformance agenda covering runtime replacement, contradictory-evidence propagation, advancement versus execution gates, independent verification, portfolio correction, authority provenance, and frontier/context separation.
+- Redirected future work toward standards influence, benchmarks, reproducibility, and architectural research rather than feature parity with commercial agent infrastructure.
+
 ## 0.1.6
 
 - Add first-run AI provider onboarding to the human control surface instead of requiring users to edit configuration files.
