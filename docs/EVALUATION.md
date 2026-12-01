@@ -1,5 +1,7 @@
 # Evaluation and autonomy evidence
 
+> **Reference-implementation role.** The evaluation harness is now the primary forward-looking value of this repository. Existing scenarios remain evidence about Lattice 0.1.6, while new work should prefer vendor-neutral conformance cases that can evaluate external persistent-agent systems. See `PERSISTENT-AGENCY-CONFORMANCE.md`.
+
 Lattice 0.0.8 turns the roadmap's reliability claims into repeatable evidence contracts. The evaluation layer is deliberately separate from project truth: it measures how the control plane behaved, but evaluation output does not become authority for a project unless a governed project transition explicitly records it.
 
 ## Scenario registry
@@ -178,4 +180,4 @@ Evaluation results are observations about the control plane, not project-state s
 - a portability fingerprint does not permit one host to bypass guarded transitions; and
 - thresholds for public claims belong in an explicit release/evaluation policy, not hidden in presentation code.
 
-0.0.8 exits only when reproducible scenarios show that durable state and independent verification reduce autonomy failures rather than merely adding ceremony.
+Historically, 0.0.8 exited only when reproducible scenarios showed that durable state and independent verification reduced autonomy failures rather than merely adding ceremony. Going forward, the stronger test is whether the same scenarios can expose meaningful differences in external systems without requiring adoption of Lattice itself.
