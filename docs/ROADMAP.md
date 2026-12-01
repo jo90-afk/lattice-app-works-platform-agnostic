@@ -1,304 +1,100 @@
-# Lattice Roadmap
+# Lattice development status and influence agenda
 
-Lattice is not trying to win the coding-agent runtime race.
+## Status
 
-Agent runtimes are rapidly standardizing around parallel workers, subagents, reusable skills, lifecycle hooks, isolated workspaces, persistent sessions, and hosted execution. Those capabilities are valuable, but they are increasingly infrastructure supplied by the host.
+**Active product development concluded in December 2026.**
 
-Lattice's durable advantage is the layer above them: project truth, explicit authority, bounded autonomy, independent verification, exception routing, recovery, and a shared account of what is true now.
+Lattice began as an attempt to solve a real systems problem: how an autonomous software organization could retain truth, authority, evidence, commitments, and portfolio priorities across disposable agent sessions without turning a human into the permanent dispatcher.
 
-The roadmap therefore treats Codex, Copilot, Claude Code, local agents, and future runtimes as replaceable execution hosts. Lattice owns the control plane and state contract.
+The agent ecosystem has since converged on much of the surrounding problem. Durable execution, agent identity, policy enforcement, sandboxing, observability, multi-agent orchestration, workflow persistence, and cross-runtime control planes are now being developed by organizations with far greater implementation and distribution capacity.
 
-## Product thesis
+Lattice should not compete with that infrastructure.
 
-A useful autonomous software organization needs more than agents that can do work. It needs a durable answer to five questions:
+The repository remains valuable as a **reference implementation, research artifact, and conformance testbed** for architectural questions that are still incompletely solved.
 
-1. What is true now?
-2. What outcome is currently being pursued?
-3. What work is actually ready next?
-4. Who is allowed to change which part of the system?
-5. What evidence is sufficient to accept that change?
+## What is frozen
 
-The existing 0.0.4 seed already contains the core primitives: active-frontier derivation, durable project records, a truth ledger, leases, independent verification, Assurance gates, isolated project capsules, scoped expertise, and guarded hosted deltas. The next releases turn those primitives into a reliable interoperable control plane.
+The forward product roadmap is closed. Lattice is not pursuing:
 
-## What Lattice will not build
+- a hosted Lattice service;
+- a proprietary execution runtime;
+- a model-routing or agent-orchestration product;
+- enterprise identity, sandboxing, tracing, or policy infrastructure already supplied elsewhere;
+- UI or integration breadth for its own sake;
+- feature parity with commercial coding-agent or agent-control-plane products.
 
-The roadmap deliberately avoids duplicating capabilities that execution hosts already provide well.
+The 0.1.6 implementation remains available as executable evidence. Existing release history, architecture, tests, and adapters should be preserved unless a maintenance change is required for reproducibility, security, or clarity.
 
-- No proprietary foundation model or model router as a product requirement.
-- No general-purpose coding sandbox merely to reproduce host worktrees or cloud environments.
-- No large static backlog generated in advance from a project plan.
-- No hidden conversational memory as a source of project truth.
-- No role proliferation when a capability can be expressed as policy, expertise, a verifier, or a host adapter.
-- No mandatory hosted service for the local-first core.
+## What remains worth developing
 
-## 0.0.5 — Interoperable control plane
+Development should continue only when it advances one of these purposes.
 
-**Goal:** make the current state machine easy to drive from modern agent hosts without weakening its authority model.
+### 1. Persistent-agency conformance
 
-### Host adapter contract
+Turn Lattice's strongest architectural claims into vendor-neutral tests that can be run against other systems.
 
-Define a small adapter boundary for execution hosts:
+The initial suite is specified in `PERSISTENT-AGENCY-CONFORMANCE.md`.
 
-- receive a claimed Lattice action and its bounded context;
-- create or attach an isolated execution workspace when the host supports one;
-- stream or return lifecycle events;
-- submit artifacts, evidence, and a structured completion result;
-- never mutate durable Lattice state except through guarded operations.
+Priority cases include:
 
-Ship reference adapters or integration guides for the major host patterns already supported by the seed: repository-aware local agents, Codex, Claude Code, GitHub-hosted agents, and ChatGPT Work projections.
+- runtime replacement without loss of institutional state;
+- contradictory evidence invalidating downstream readiness and commitments;
+- action authorization remaining distinct from advancement acceptance;
+- portfolio reprioritization after a shared premise changes;
+- complete reconstruction of authority and evidence provenance;
+- independent verification preventing self-certification.
 
-### Standard skills packaging
+### 2. Standards and interoperability influence
 
-Convert reusable role expertise into host-neutral skill packages where practical, while keeping authority and state rules in the Agency Kernel. Skills should teach execution technique; they must not become a second policy system.
+Prefer contributing semantics to emerging standards over creating parallel Lattice-specific interfaces.
 
-### Lifecycle hooks
+Useful interventions include:
 
-Add deterministic hook points around:
+- issues and proposals in agent-governance and durable-execution projects;
+- benchmark cases that expose missing institutional-state semantics;
+- mappings from Lattice concepts to external policy, identity, tracing, workflow, and evidence standards;
+- reference adapters only when they demonstrate a semantic gap rather than expanding product reach.
 
-- action claim;
-- workspace creation;
-- tool or command policy checks where the host exposes them;
-- submission;
-- verification request;
-- verification verdict;
-- milestone acceptance;
-- exception creation;
-- worker failure or timeout.
+### 3. Architectural research
 
-Hooks produce events and may enforce policy, but may not silently rewrite project truth.
+Continue documenting the parts of Lattice that remain useful as conceptual tools:
 
-### State observability
+- **canonical organizational state versus memory** — useful context is not the same thing as accepted institutional truth;
+- **truth ledger versus active frontier** — everything known need not be loaded into current execution context;
+- **advancement gates versus execution gates** — an action can be authorized to run without its result being sufficient to change accepted state;
+- **authority and evidence provenance** — acceptance must remain reconstructable after the executing agent disappears;
+- **portfolio correction** — changed evidence should alter priorities, readiness, commitments, and capacity allocation where dependencies require it.
 
-Add a human- and machine-readable inspection surface for:
+## Completed product milestones
 
-- current project and objective;
-- active milestone;
-- frontier actions and why they are ready;
-- claimed leases and actors;
-- pending verification;
-- exceptions requiring human attention;
-- recently changed truths and records;
-- evidence supporting accepted conditions.
+The historical product roadmap reached the following implemented milestones before the pivot:
 
-The first implementation may remain CLI-first, but it must expose a stable read model that a UI can consume later.
+- interoperable host/control-plane boundaries;
+- concurrent guarded state with SQLite and Postgres paths;
+- bounded portfolio scheduling;
+- a Principal-facing control surface;
+- a fail-closed ten-scenario evaluation gate;
+- a documented 0.1 public package and bootstrap path;
+- repository-native remote governance through GitHub.
 
-### Recovery hardening
+Those milestones are evidence of feasibility, not commitments to continue the product.
 
-Make interruption an ordinary state transition rather than an exceptional manual repair task:
+## Maintenance policy
 
-- expired lease detection;
-- safe reclaim rules;
-- idempotent submission checks;
-- abandoned workspace recording;
-- partial-artifact detection;
-- deterministic frontier recomputation after recovery.
+A maintenance change is in scope when it:
 
-**Exit criterion:** an agent session can disappear at any point between claim and verification and the project can resume without reconstructing intent from chat history.
+1. restores reproducibility or compatibility needed to run the reference implementation;
+2. fixes a security, correctness, or evidence-integrity defect;
+3. improves a conformance scenario or benchmark;
+4. clarifies architecture or maps it to an external standard;
+5. enables a concrete standards contribution without expanding Lattice into a competing infrastructure layer.
 
-## 0.0.6 — Concurrent execution without state ambiguity
+A proposed change that primarily adds product surface area should be presumed out of scope.
 
-**Goal:** support real multi-worker operation while preserving one coherent project state.
+## Success condition
 
-### Shared transactional state adapter
+Lattice no longer succeeds by acquiring users or outbuilding agent platforms.
 
-Keep `state/current.json` as the portable snapshot contract, but introduce an operational adapter interface and a Postgres reference implementation for installations that require simultaneous remote writers.
+It succeeds when its architectural lessons become useful elsewhere: when another system can be tested more rigorously because of a Lattice conformance case, when a governance standard distinguishes authorization from advancement, when persistent state is modeled as institutional truth rather than chat memory, or when portfolio correction correctly follows changed evidence.
 
-SQLite remains the default local runtime.
-
-### Concurrency semantics
-
-Specify and test:
-
-- project revision guards;
-- lease ownership and renewal;
-- artifact-level write ownership;
-- conflicting truth updates;
-- simultaneous verification attempts;
-- milestone advancement races;
-- stale worker rejection;
-- serialized acceptance of hosted deltas.
-
-### Workspace isolation
-
-Treat worktrees, branches, containers, or host-native sandboxes as execution details behind a common workspace identity. Persist enough identity to associate every artifact and evidence item with the action that produced it.
-
-### Bounded scheduler
-
-Add a scheduler that derives work from the frontier and recorded portfolio capacity rather than creating a permanent work-order queue. It should:
-
-- honor portfolio priority;
-- respect project and role concurrency limits;
-- avoid assigning mutually conflicting actions together;
-- continue unrelated projects when one project is blocked;
-- surface exceptions instead of repeatedly retrying consequential failures.
-
-**Exit criterion:** multiple workers can operate across multiple projects concurrently without relying on social conventions to avoid collisions.
-
-## 0.0.7 — Human control surface
-
-**Goal:** make management by exception visible enough that a person can supervise the agency without reading its files.
-
-Build a local-first control surface over the stable read model from 0.0.5.
-
-### Portfolio view
-
-Show:
-
-- active projects in portfolio order;
-- current objective and milestone for each;
-- worker and verification activity;
-- blocked conditions;
-- exceptions needing the Principal;
-- recent accepted changes.
-
-### Project view
-
-Show the project as a consequence graph rather than a document tree:
-
-- durable truths and their attention state;
-- records and decisions;
-- conditions that define readiness;
-- evidence attached to claims;
-- actions currently derived from unmet conditions;
-- completed and superseded state transitions.
-
-### Human decision inbox
-
-Provide one place for decisions that actually cross the human boundary. Every request must show:
-
-- the exact decision required;
-- why the agency cannot decide it under current authority;
-- affected projects and state;
-- available evidence;
-- consequences of each supported choice.
-
-### Operational telemetry
-
-Track enough runtime information to improve the system without turning traces into project truth:
-
-- action duration;
-- retries and recoveries;
-- verification failure rate;
-- exception frequency;
-- host/model used when available;
-- token or execution cost when hosts expose it;
-- frontier churn and blocked time.
-
-**Exit criterion:** a Principal can understand what the agency is doing, what changed, and where intervention is required from the control surface alone.
-
-## 0.0.8 — Evidence that autonomy works
-
-**Status: complete.** The fail-closed CI evidence gate executes all ten registered roadmap scenarios, including the live multi-connection Postgres conflict case, before the ordinary regression suite. The aggregate currently demonstrates zero failed scenarios, zero false acceptances, zero state-divergence incidents, zero unnecessary escalations, successful worker-loss recovery, and successful seeded-defect verification catch behavior under the bounded evaluation suite.
-
-**Goal:** move from plausible architecture to demonstrated operational reliability.
-
-### Evaluation harness
-
-Create repeatable scenarios for:
-
-- greenfield feature delivery;
-- refactoring across components;
-- migration work;
-- test and CI remediation;
-- ambiguous requirements requiring escalation;
-- contradictory new information;
-- worker crash and lease expiry;
-- verifier disagreement;
-- concurrent artifact conflict;
-- multi-project capacity contention.
-
-### Autonomy metrics
-
-Measure outcomes that correspond to the product thesis:
-
-- percentage of routine transitions completed without Principal intervention;
-- false acceptance rate;
-- unnecessary escalation rate;
-- recovery success after worker loss;
-- state divergence incidents;
-- verification catch rate;
-- time spent blocked for missing information;
-- context volume per accepted change.
-
-### Portability matrix
-
-Run the same bounded scenarios through multiple supported hosts. Host-specific features may improve execution, but the resulting Lattice state and acceptance semantics must remain equivalent.
-
-The evaluation contract and host-neutral fingerprints are implemented. Cross-host equivalence is measured when the same scenario is run through more than one host; broader external-host matrix expansion remains ongoing evidence work rather than a blocker to the 0.0.8 control-plane reliability exit criterion.
-
-### Adversarial state tests
-
-Stress the control plane with stale deltas, contradictory truths, duplicated submissions, malicious or malformed evidence references, reordered events, and partial writes.
-
-**Exit criterion: satisfied.** Reproducible executable scenarios now exercise recovery, invalidation, independent verification, bounded remediation, portfolio contention, stale shared-writer rejection, and acceptance. CI fails closed if any scenario reports a failed outcome.
-
-## 0.1.0 — Public beta
-
-**Status: complete.** The public package now has one documented first-run path, a non-destructive `doctor` preflight, guarded snapshot backup/rollback tooling, a neutral starter capsule, explicit public/private repository guidance, stable 0.1 interface documentation, machine-readable capability negotiation, host adapter/skill packaging, and fresh-seed bootstrap CI on Python 3.10 across Ubuntu, Windows, and macOS. The existing ten-scenario evidence gate and live Postgres regression remain required alongside those public-beta checks.
-
-**Goal:** make Lattice installable and understandable by someone who did not design it.
-
-### Setup
-
-- one documented bootstrap path from clone to first verified action;
-- environment preflight and `doctor` command;
-- migration tooling with rollback guidance;
-- neutral starter project and sample state transitions;
-- clear private/public repository guidance;
-- reproducible local initialization on macOS, Windows, and Linux where the Python runtime is supported.
-
-### Packaging
-
-- stable snapshot and delta schema for the 0.1 line;
-- documented adapter interface;
-- host integration packages where ecosystem conventions justify them;
-- standard skill packaging for reusable expertise;
-- machine-readable version and capability negotiation.
-
-### Documentation
-
-Organize public documentation around the operating model rather than the repository tree:
-
-1. install Lattice;
-2. define a project mandate;
-3. encode current truth and an objective;
-4. derive and claim work;
-5. submit evidence;
-6. verify independently;
-7. accept or escalate;
-8. recover from interruption;
-9. add another host or project.
-
-### Public claims at 0.1.0
-
-Lattice may claim that it provides a local-first, host-agnostic control plane for durable project state, frontier-derived work, bounded authority, independent verification, and exception-based human supervision.
-
-It should still avoid claiming universal provider independence, production-grade consequential autonomy, or compatibility with every agent host until the portability and evaluation evidence supports those statements.
-
-**Exit criterion: satisfied.** A fresh public seed can be preflighted, initialized, validated, operated, backed up, and inspected through documented public commands without depending on conversation history or designer-only knowledge. The local bootstrap path is executed in CI on the three supported desktop OS families, and incompatible or unsafe rollback paths fail closed.
-
-## After 0.1
-
-Post-beta work should follow demonstrated bottlenecks rather than a predetermined feature ladder. Likely directions include:
-
-- event-driven triggers from issue trackers, CI, monitoring, and deployment systems;
-- richer policy-as-code around tools, environments, and release authority;
-- optional remote coordinator service for distributed teams;
-- pluggable artifact and evidence stores;
-- cross-project truths and dependencies with explicit ownership boundaries;
-- stronger provenance and signed acceptance records;
-- organization-level policy overlays;
-- a plugin ecosystem for hosts, expertise packs, verifiers, and external systems.
-
-A hosted Lattice service is optional. The durable project contract should remain usable without one.
-
-## Release discipline
-
-Every release must preserve four invariants:
-
-1. **State beats memory.** If a fact is important to future work, it must be represented in durable project state.
-2. **Ready work is derived.** The frontier is computed from current objectives, conditions, truth, ownership, and evidence; it is not a document backlog that grows forever.
-3. **Authority is explicit.** Completing work, verifying work, and accepting work are distinct events owned by distinct roles or policies.
-4. **Hosts are replaceable.** A better agent runtime should make Lattice more capable, not obsolete its project model.
-
-The success condition for this roadmap is not a larger autonomous-agent framework. It is a smaller, harder control plane that lets increasingly capable agents operate for longer periods without losing project truth, crossing human authority boundaries, or forcing a person to reconstruct what happened from conversation logs.
+The project should therefore optimize for **influence, falsifiability, and transferability**, not product breadth.
